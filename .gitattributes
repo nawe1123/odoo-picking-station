@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# cmd can misread a batch file with Linux line endings
+*.cmd text eol=crlf
+*.png binary
+*.ico binary

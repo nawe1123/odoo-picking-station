@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Depósito</title>
+<link rel="icon" href="/static/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="barra">
+  <div class="marca">
+    <img src="/static/icono.svg" alt="" class="logo">
+    <div>
+      <div class="marca-nombre">DEPÓSITO</div>
+      <div class="marca-modo" id="titulo-modo">Depósito</div>
+    </div>
+  </div>
+  <div class="barra-derecha">
+    <button class="sonido" id="activar-sonido" type="button" hidden>🔔 Tocá acá para activar el aviso sonoro</button>
+    <button class="sync" id="estado-sync" type="button" title="Tocá para actualizar ahora">
+      <span class="punto"></span><span id="texto-sync">Conectando con Odoo…</span>
+    </button>
+  </div>
+</header>
+
+<!-- Si el programa escribe en Odoo o no, y si quedó algo sin guardar allá (lo arma app.js). -->
+<div class="beta" id="aviso-beta" hidden></div>
+<!-- Una PC de la oficina pide entrar: se permite desde la pantalla del depósito. -->
+<div class="conexiones" id="conexiones" hidden></div>
+
+<nav class="pestanas" id="pestanas" aria-label="Secciones"></nav>
+<main id="contenido" class="contenido" aria-live="polite"></main>
+
+<footer class="pie">
+  <a href="#" id="ver-ajustes" hidden>Ajustes: personas e impresora</a>
+  <a href="#" id="cambiar-modo" hidden></a>
+  <a href="#" id="ver-diagnostico" hidden>Historial y Odoo</a>
+  <span id="version"></span>
+</footer>
+
+<div class="fondo-modal" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" id="modal-caja"></div>
+</div>
+
+<div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-labelledby="visor-titulo">
+  <div class="visor-barra">
+    <strong id="visor-titulo">Hoja del pedido</strong>
+    <span class="visor-ayuda" id="visor-ayuda">La impresora se elige en la ventana de imprimir de Windows.</span>
+    <div class="visor-botones">
+      <!-- En esta PC, con la ventana de imprimir del navegador (la PC de la oficina). -->
+      <button type="button" class="btn btn-azul" id="visor-imprimir-aca" data-accion="imprimir-aca" hidden>🖨 Imprimir</button>
+      <!-- En la impresora del depósito: directo desde esa PC, o mandada desde la de la oficina. -->
+      <button type="button" class="btn btn-azul" id="visor-imprimir" data-accion="imprimir" hidden>🖨 Imprimir</button>
+      <a class="btn btn-gris" id="visor-aparte" href="#" target="_blank" rel="noopener">Abrir aparte</a>
+      <button type="button" class="btn btn-rojo" id="visor-cerrar">✕ Cerrar</button>
+    </div>
+  </div>
+  <iframe id="visor-marco" title="Hoja del pedido" src="about:blank"></iframe>
+</div>
+
+<div class="aviso-flotante" id="aviso" hidden></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# secrets: the Odoo API key lives only in the warehouse PC's .env
+.env
+.env.*
+!.env.example
+
+# the signing key's public half is generated per installation (publicar_version.py --crear-clave)
+deposito/linux/firmantes_autorizados
+
+# build outputs
+dist/

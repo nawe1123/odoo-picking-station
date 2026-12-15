@@ -1,0 +1,60 @@
+PROGRAMA DEL DEPÓSITO
+
+DESDE LA 1.1 SE ACTUALIZA SOLO: después de instalar esta versión no hace falta
+volver a esta PC para actualizarlo. Cada 15 minutos busca una versión nueva y la
+instala cuando nadie está usando el programa, SOLO si la firmó el responsable. Al
+instalar, pide la contraseña de este usuario (para guardar la clave del firmante)
+y la clave de Postgres «deposito_pc», que la tiene quien administra la base.
+
+INSTALAR O ACTUALIZAR EN LA PC DEL DEPÓSITO (Linux Mint)
+
+  Si es la primera vez: generá en Odoo una clave de API nueva para esta PC.
+  Odoo › tu foto (arriba a la derecha) › Mi perfil › Seguridad de la cuenta
+  › Nueva clave de API. Nombre: «PC Depósito». Copiala: se muestra una sola vez.
+  Si ya estaba instalado, no hace falta: la actualización conserva todo.
+
+  1. Descomprimí este archivo: clic derecho › «Extraer aquí».
+  2. Entrá a la carpeta deposito, clic derecho en un lugar vacío
+     › «Abrir en una terminal».
+  3. Escribí esto y apretá Enter:
+
+         bash linux/instalar.sh
+
+  El instalador pregunta si lo que se marca en el programa SE GUARDA EN ODOO
+  (Enter = sí). Si ya estaba instalada la versión de prueba, lo pregunta una
+  sola vez y no toca el resto de la configuración.
+
+GUARDAR EN ODOO: el programa escribe en la orden de entrega el campo «Depósito»
+  («En el depósito» o «Preparado»), la estrella si es urgente y una nota interna
+  con quién hizo qué. Nunca valida entregas ni toca stock: validar sigue siendo
+  de la oficina. Si se corta internet, lo marcado espera y se guarda solo cuando
+  vuelve. Si alguien cambia el campo en Odoo, el programa lo toma.
+
+CONECTAR LA PC DE LA OFICINA, sin pasarle ningún link:
+  1. En la PC de la oficina, abrí con doble clic «Conectar Oficina.cmd» (viene al
+     lado de este paquete; se puede copiar por pendrive o WhatsApp: no lleva
+     ninguna clave). Si no lo tenés, en esa PC abrí Edge y escribí la dirección
+     que muestra el instalador al final (algo como 192.168.0.50:8765/conectar).
+  2. Busca solo esta PC en la red. En ESTA pantalla aparece un aviso con un
+     código de 4 números: si es el mismo que se ve en la PC de la oficina, tocá
+     «Permitir».
+  3. Queda el ícono «Oficina» en el escritorio de la oficina. Listo.
+  Si Windows avisa que el archivo no es habitual: «Más información» › «Ejecutar
+  de todas formas».
+
+PERSONAS E IMPRESORA: se cambian desde el programa, sin reinstalar.
+  Al pie de la pantalla: «Ajustes: personas e impresora».
+  - Agregar o sacar operarios (también con «+ Otra persona» al marcar un pedido).
+  - Elegir la impresora del depósito e imprimir una hoja de prueba.
+
+IP FIJA, más adelante:
+    bash ~/.local/share/deposito/app/linux/fijar-ip.sh
+  Para volver a la automática:  ... fijar-ip.sh --automatica
+
+CAMBIAR la clave de Odoo:
+    bash ~/.local/share/deposito/app/linux/instalar.sh --reconfigurar
+
+DESINSTALAR:
+    bash ~/.local/share/deposito/app/linux/desinstalar.sh
+
+Si algo falla, el registro está en ~/.local/share/deposito/deposito.log

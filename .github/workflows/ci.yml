@@ -1,0 +1,29 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: pytest -q
+      # Signs and verifies real packages with ssh-keygen: install, reject tampered or
+      # unsigned packages, and roll back when the new version does not answer.
+      - run: python deposito/actualizador.py --autoprueba
+      - name: shell scripts parse
+        run: for f in deposito/linux/*.sh; do bash -n "$f"; done
+      - name: demo starts and serves orders
+        run: |
+          python deposito/deposito.py --demo --sin-ventana --datos "$RUNNER_TEMP/demo" &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8766/api/ping && break; sleep 1; done
+          curl -sf http://127.0.0.1:8766/api/estado | python -c "import json,sys; d=json.load(sys.stdin); assert len(d['oficina']['para_enviar']) >= 10, d"
+          curl -sf -o /dev/null http://127.0.0.1:8766/pdf/$(curl -sf http://127.0.0.1:8766/api/estado | python -c "import json,sys; print(json.load(sys.stdin)['oficina']['para_enviar'][0]['id'])")
